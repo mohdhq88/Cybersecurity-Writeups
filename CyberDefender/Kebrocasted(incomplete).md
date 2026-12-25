@@ -33,6 +33,36 @@ A quick google search can show us what type it is.
 **Answer:** `RC4-HMAC (0x17)`
 
 
+---
+
+Q2/ What is the username of the account that sequentially requested Ticket Granting Service (TGS) for two distinct application services within a short timeframe?
+
+Q2/ <paste the exact question text from the lab>
+
+For this, first we can do a search that checks each user and how many services they requested.
+
+```
+index="kerberoasted" event.code=4769 | stats dc(winlog.event_data.ServiceName) by winlog.event_data.TargetUserName
+```
+
+<img width="1918" height="596" alt="image" src="https://github.com/user-attachments/assets/d51c41ed-16e7-4516-9011-cfe775bdf846" />
+
+We can see Jane and JohnDoe are the only two that requested 5 services, so we can look at them.
+
+<img width="1446" height="667" alt="image" src="https://github.com/user-attachments/assets/471cdfc8-0a94-473b-9ad5-61d8f04f010d" />
+
+<img width="1423" height="709" alt="image" src="https://github.com/user-attachments/assets/39e0dd51-0f58-4032-90a7-5f36d1a0efc5" />
+
+We can see right here that there are no real services for Jane. We can see DC01$ and SalesPC$, but they are not services, so let's check John.
+
+<img width="1455" height="726" alt="image" src="https://github.com/user-attachments/assets/62719a56-1fca-4186-ab89-b870e23271c5" />
+
+We can see John requested FileServices and SqlServices at close timing, which makes him the suspicious user.
+
+**Answer:** `johndoe`
+
+---
+
 
 
 

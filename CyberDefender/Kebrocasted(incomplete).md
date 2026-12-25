@@ -30,6 +30,10 @@ A quick google search can show us what type it is.
 
 <img width="702" height="211" alt="image" src="https://github.com/user-attachments/assets/41509f7f-3176-4537-95e1-6bbd3aedac66" />
 
+**Answer:** `RC4-HMAC (0x17)`
+
+
+
 
 
 

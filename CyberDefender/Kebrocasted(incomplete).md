@@ -1,4 +1,4 @@
 # Kerberoasted Lab Write-Up
 
-**Platform:** CyberDefenders
+**Platform:** CyberDefenders | **Tools:** Splunk
 

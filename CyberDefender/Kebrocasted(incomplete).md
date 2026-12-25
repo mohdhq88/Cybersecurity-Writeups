@@ -37,7 +37,6 @@ A quick google search can show us what type it is.
 
 Q2/ What is the username of the account that sequentially requested Ticket Granting Service (TGS) for two distinct application services within a short timeframe?
 
-Q2/ <paste the exact question text from the lab>
 
 For this, first we can do a search that checks each user and how many services they requested.
 
@@ -57,9 +56,32 @@ We can see right here that there are no real services for Jane. We can see DC01$
 
 <img width="1455" height="726" alt="image" src="https://github.com/user-attachments/assets/62719a56-1fca-4186-ab89-b870e23271c5" />
 
-We can see John requested FileServices and SqlServices at close timing, which makes him the suspicious user.
+We can see John requested FileServices and SqlServices and  at close timing, which makes him the suspicious user.
 
 **Answer:** `johndoe`
+
+---
+
+
+Q3/ We must delve deeper into the logs to pinpoint any compromised service accounts for a comprehensive investigation into potential successful kerberoasting attack attempts. Can you provide the account name of the compromised service account?
+
+So I did another search for log `4624`, which shows successful logons, and checked all the accounts that logged in successfully.
+
+```
+index="kerberoasted" event.code=4624 | stats count by winlog.event_data.TargetUserName
+```
+
+<img width="1912" height="759" alt="image" src="https://github.com/user-attachments/assets/661b2ad5-885f-4c25-8408-cb0493391947" />
+
+<img width="398" height="538" alt="image" src="https://github.com/user-attachments/assets/84866408-c237-454e-a3ff-bc5e83f5b895" />
+
+I checked SQLService because it shows a successful logon, which suggests it may have been exploited.
+
+<img width="632" height="158" alt="image" src="https://github.com/user-attachments/assets/f2309bcd-6278-4997-ac35-bc23cc5e4aa5" />
+
+Checking the timestamp, it is close to the Kerberoasting activity we noticed in the previous question, which supports that it has been exploited.
+
+**Answer:** `SQLService`
 
 ---
 

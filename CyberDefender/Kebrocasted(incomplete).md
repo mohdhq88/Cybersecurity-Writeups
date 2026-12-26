@@ -188,6 +188,25 @@ index="kerberoasted" winlog.channel="Microsoft-Windows-Sysmon/Operational" "even
 ---
 
 
+Here is a quick summary of how the attack occurs
+
+- First the attacker used the `johndoe` account to request Kerberos service tickets for several services. The tickets used RC4 (`0x17`), which is the weak type attackers prefer for Kerberoasting.
+- Then the `SQLService` account logged in successfully from `10.0.0.154` (Logon Type 10, which is RDP), close to the time of the ticket requests. This suggests the service account was cracked and used.
+- After the login, a service named `iOOEDsXjWeGRAyGl` was installed on the Domain Controller, and the registry value `fDenyTSConnections` was changed so RDP would be allowed.
+- Finally, the attacker set up persistence with a WMI event subscription. The consumer is called `Updater`, and its filter watches for `Win32_NTLogEvent` entries with event `4625` that contain `johndoe`.
+
+  
+
+## Mitre Attack Mapping
+
+Tactic - Credential Access Technique - Steal or Forge Kerberos Tickets: Kerberoasting T1558.003
+
+Tactic - Persistence Technique - Create or Modify System Process: Windows Service T1543.003
+
+Tactic - Lateral Movement Technique - Remote Services: Remote Desktop Protocol T1021.001
+
+Tactic - Defense Evasion Technique - Modify Registry T1112
+
 
 
 

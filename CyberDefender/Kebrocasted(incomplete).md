@@ -107,7 +107,103 @@ For this I used event log `7045`, which is used to identify which services were 
 **Answer:** `iOOEDsXjWeGRAyGl`
 
 
-<img width="630" height="151" alt="image" src="https://github.com/user-attachments/assets/c587d0fa-e541-4f0e-ab40-596d16259e71" />
+---
+
+Q6/ To grasp the extent of the attacker's intentions, What's the complete registry key path where the attacker modified the value to enable Remote Desktop Protocol (RDP)?
+
+The log for modifying a value in the registry is Sysmon event `13`, so I did my search based on that
+```
+index="kerberoasted" winlog.channel="Microsoft-Windows-Sysmon/Operational" earliest="10/16/2023:07:40:00" "event.code"=13
+
+```
+
+<img width="979" height="213" alt="image" src="https://github.com/user-attachments/assets/a4c46163-cbb8-486e-a28e-db347b6db0ba" />
+
+So we got 69 events for modifications. To filter for the RDP one, I did a Google search to check which registry keys are for RDP.
+
+<img width="652" height="207" alt="image" src="https://github.com/user-attachments/assets/7902b1e7-1c4b-45b3-8c32-411d0dc85044" />
+
+So I added the filter `Terminal Server`, and it worked: only 1 log.
+<img width="1647" height="292" alt="image" src="https://github.com/user-attachments/assets/678c7d7e-c8c7-4855-942b-e1698c071ea3" />
+
+**Answer:** `HKLM\System\CurrentControlSet\Control\Terminal Server\fDenyTSConnections`
+
+
+---
+Q7/ To create a comprehensive timeline of the attack, what is the UTC timestamp of the first recorded Remote Desktop Protocol (RDP) login event?
+
+I did a search for event `4624` with `LogonType=10`, which indicates an RDP connection.
+
+```
+<paste your exact search here>
+```
+
+<img width="716" height="109" alt="image" src="https://github.com/user-attachments/assets/a6ae5c01-fac1-4870-8f77-5ec3bdbfb293" />
+
+We got two events, and the earliest is the correct answer.
+
+<img width="1918" height="762" alt="image" src="https://github.com/user-attachments/assets/d2e80cb9-2dd8-47e4-b840-b5e08c19c01c" />
+
+**Answer:** `2023-10-16 07:50`
+
+---
+
+Q8/ To unravel the persistence mechanism employed by the attacker, what is the name of the WMI event consumer responsible for maintaining persistence?
+
+WMI has three concepts:
+- **Filter:** when this happens
+- **Consumer:** do this
+- **Binding:** connects the filter and the consumer
+
+We are asked for the consumer here. The log that gives us consumer information is Sysmon event `20`.
+
+```
+index="kerberoasted" winlog.channel="Microsoft-Windows-Sysmon/Operational" "event.code"=19
+```
+
+<img width="908" height="123" alt="image" src="https://github.com/user-attachments/assets/3133af67-f0eb-419e-8d75-92e4aa5b658d" />
+
+<img width="497" height="135" alt="image" src="https://github.com/user-attachments/assets/d340cb7f-f088-498a-a2af-b2d53a5af61f" />
+
+**Answer:** `Updater`
+
+
+---
+
+Q9/ Which class does the WMI event subscription filter target in the WMI Event Subscription you've identified?
+
+We filter for Sysmon event `19`, which logs the WMI filter.
+
+```
+index="kerberoasted" winlog.channel="Microsoft-Windows-Sysmon/Operational" "event.code"=19
+```
+
+<img width="898" height="126" alt="image" src="https://github.com/user-attachments/assets/31a1400a-dc10-410c-bab8-00523be9f2dd" />
+
+<img width="1424" height="53" alt="image" src="https://github.com/user-attachments/assets/b91abba0-7942-4d50-ae77-6f0a5fad534c" />
+
+**Answer:** `Win32_NTLogEvent`
+
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

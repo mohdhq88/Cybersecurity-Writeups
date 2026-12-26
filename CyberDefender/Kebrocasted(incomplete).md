@@ -86,7 +86,28 @@ Checking the timestamp, it is close to the Kerberoasting activity we noticed in 
 ---
 
 
+Q4/ To track the attacker's entry point, we need to identify the machine initially compromised by the attacker. What is the machine's IP address?
 
+In the same log, we can see the IP address of the machine that was used to log in with the SQLService account.
+
+**Answer:** `10.0.0.154`
+
+<img width="393" height="114" alt="image" src="https://github.com/user-attachments/assets/2f1e827f-b8a8-4614-b247-f52cf31867b8" />
+
+---
+
+Q5/ To understand the attacker's actions following the login with the compromised service account, can you specify the service name installed on the Domain Controller (DC)?
+
+For this I used event log `7045`, which is used to identify which services were installed on a system.
+
+<img width="1915" height="846" alt="image" src="https://github.com/user-attachments/assets/ad65fbb8-b95d-4653-9a5d-734280ee765f" />
+
+<img width="457" height="60" alt="image" src="https://github.com/user-attachments/assets/25fe05ff-391d-4279-a5f4-2f4aa39a94de" />
+
+**Answer:** `iOOEDsXjWeGRAyGl`
+
+
+<img width="630" height="151" alt="image" src="https://github.com/user-attachments/assets/c587d0fa-e541-4f0e-ab40-596d16259e71" />
 
 
 
